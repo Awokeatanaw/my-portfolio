@@ -11,3 +11,7 @@ body {
 html {
   scroll-behavior: smooth; /* ← This enables smooth scrolling */
 }
+
+.pause-animation:hover {
+  animation-play-state: paused !important;
+}

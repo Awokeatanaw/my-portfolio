@@ -1,21 +1,18 @@
 import { motion } from "framer-motion";
+import { Briefcase, GraduationCap, Calendar, MapPin, CheckCircle2, Sparkles } from "lucide-react";
 
 const experiences = [
   {
     title: "Full Stack Web Developer",
-    subtitle: "Academic, Internship & Freelance Projects",
+    subtitle: "Freelance & Academic Projects",
     period: "2022 – Present",
-    location: "Wollo University / Remote",
-    description:
-      "Developed and maintained multiple full-stack web applications using React, Node.js, Express, MongoDB, and Django as part of academic projects, internship work, and self-driven development.",
+    location: "Remote / Wollo",
+    description: "Designed and implemented full-stack web applications with a focus on security, scalability, and maintainable code.",
     achievements: [
-      "Built complete e-commerce, job portal, library management, and admin dashboard systems",
-      "Designed and implemented RESTful APIs with JWT authentication",
-      "Integrated payment systems (Stripe API & Chapa API) for secure transactions",
-      "Developed responsive UIs using React, Tailwind CSS, and Framer Motion",
-      "Worked with MongoDB, PostgreSQL, MySQL, SQLite, and Supabase",
-      "Used Git & GitHub for version control and collaboration",
-      "Deployed applications on Vercel",
+      "Built complete E-commerce & Job Portal ecosystems",
+      "Implemented Stripe & Chapa API payment gateways",
+      "Optimized Database queries for PostgreSQL & MongoDB",
+      "Deployed applications using GitHub and Vercel workflows"
     ],
   },
   {
@@ -23,148 +20,156 @@ const experiences = [
     subtitle: "Job Portal Platform Project",
     period: "2023",
     location: "On-site",
-    description:
-      "Worked on a real-world Job Portal Platform during internship, focusing on both frontend and backend development with role-based access control.",
+    description: "Specialized in role-based access control and real-time database management during an intensive internship.",
     achievements: [
       "Developed frontend using React and Tailwind CSS",
-      "Built backend services using Supabase (Auth, Database, Realtime)",
-      "Implemented authentication and role-based access (Job Seeker, Employer)",
-      "Collaborated with supervisors to gather requirements and improve usability",
-      "Delivered a production-ready system with full documentation",
+      "Built backend services using Supabase Realtime",
+      "Implemented Job Seeker vs Employer Auth flows",
+      "Collaborated on production-ready documentation"
     ],
   },
 ];
 
 const education = [
   {
-    degree: "Bachelor of Science in Software Engineering (Final Year)",
+    degree: "B.Sc. in Software Engineering",
     school: "Wollo University",
     period: "2021 – Present",
-    description:
-      "Focused on software engineering principles, data structures, algorithms, databases, and web application development. Gained strong practical experience through academic projects, internship, and independent learning.",
+    description: "Focused on core software engineering principles, algorithms, data structures, and database systems.",
   },
   {
-    degree: "Full Stack Web Development (Self-Learning & Online Platforms)",
+    degree: "Full Stack Web Development",
     school: "Independent Study",
     period: "2022 – Present",
-    description:
-      "Mastered MERN Stack (React, Node.js, Express, MongoDB), Django & REST APIs, modern frontend tools (Tailwind CSS, Framer Motion), authentication, payment integration, Git, Docker (basics), and AWS (basics).",
+    description: "Mastery of MERN stack, Django REST Framework, and Cloud deployment strategies.",
   },
 ];
 
 export default function ExperienceEducation() {
   return (
-    <section
-      id="experience"
-      className="py-20 md:py-28 lg:py-36 px-6 md:px-10 lg:px-16 2xl:px-24 3xl:px-32 bg-white"
-    >
-      <div className="mx-auto max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[1900px]">
-        {/* Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 md:mb-24"
-        >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl 3xl:text-8xl font-black mb-6 bg-gradient-to-r from-gray-900 via-purple-900 to-purple-600 bg-clip-text text-transparent">
-            Experience & Education
-          </h2>
-          <p className="text-lg md:text-xl lg:text-2xl 3xl:text-3xl text-gray-600 max-w-3xl 3xl:max-w-5xl mx-auto">
-            My professional journey and academic background
-          </p>
-        </motion.div>
+    <section id="experience" className="relative py-20 md:py-32 px-6 bg-[#fdf4ff] overflow-hidden">
+      
+      {/* Background Decorative Element */}
+      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-gradient-to-bl from-purple-100/50 to-transparent rounded-full blur-[120px] -z-10" />
 
-        {/* Work Experience */}
-        <div className="mb-20 md:mb-28">
-          <div className="flex items-center gap-5 mb-12">
-            <div className="w-16 h-16 md:w-20 md:h-20 3xl:w-24 3xl:h-24 bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center shadow-2xl">
-              <span className="text-3xl md:text-4xl 3xl:text-5xl">🏢</span>
-            </div>
-            <h3 className="text-3xl md:text-4xl 3xl:text-5xl font-black text-gray-900">Work Experience</h3>
+      <div className="mx-auto max-w-[1440px] 3xl:max-w-[2000px]">
+        
+        {/* SMART & MODERN SECTION HEADER */}
+        <div className="relative mb-24 flex flex-col items-center text-center">
+          {/* Modern Floating Badge */}
+          
+
+          {/* Title with Kinetic Underline */}
+          <div className="relative inline-block mb-6">
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight text-gray-900">
+              Career <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">Timeline</span><span className="text-purple-600">.</span>
+            </h2>
+            <motion.div 
+              initial={{ width: 0 }}
+              whileInView={{ width: "100%" }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="absolute -bottom-2 left-0 h-1.5 bg-gradient-to-r from-purple-600 to-pink-500/20 rounded-full"
+            />
           </div>
 
-          <div className="space-y-10 3xl:space-y-12">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: index * 0.15 }}
-                className="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-purple-100 p-8 md:p-12 3xl:p-16"
-              >
-                <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-6 3xl:gap-8">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-4 h-4 3xl:w-5 3xl:h-5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full" />
-                      <div>
-                        <h4 className="text-2xl md:text-3xl 3xl:text-4xl font-black text-gray-900">{exp.title}</h4>
-                        {exp.subtitle && (
-                          <p className="text-lg md:text-xl 3xl:text-2xl text-purple-600 font-medium mt-1">{exp.subtitle}</p>
-                        )}
-                      </div>
-                    </div>
-                    <p className="text-gray-600 mb-6 leading-relaxed text-base md:text-lg 3xl:text-xl">
-                      {exp.description}
-                    </p>
-
-                    <ul className="space-y-3 3xl:space-y-4">
-                      {exp.achievements.map((achievement, i) => (
-                        <li key={i} className="flex items-start gap-4 3xl:gap-5">
-                          <span className="text-purple-600 mt-1.5 text-lg 3xl:text-xl">•</span>
-                          <span className="text-gray-700 leading-relaxed 3xl:text-lg">{achievement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="text-left lg:text-right">
-                    <p className="text-lg md:text-xl 3xl:text-2xl font-semibold text-gray-900 flex items-center lg:justify-end gap-2">
-                      <span className="text-base 3xl:text-lg">📅</span> {exp.period}
-                    </p>
-                    <p className="text-gray-600 flex items-center lg:justify-end gap-2 mt-2 3xl:text-xl">
-                      <span className="text-base 3xl:text-lg">📍</span> {exp.location}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
 
-        {/* Education */}
-        <div>
-          <div className="flex items-center gap-5 mb-12">
-            <div className="w-16 h-16 md:w-20 md:h-20 3xl:w-24 3xl:h-24 bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center shadow-2xl">
-              <span className="text-3xl md:text-4xl 3xl:text-5xl">🎓</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+          
+          {/* EXPERIENCE COLUMN */}
+          <div className="lg:col-span-7 space-y-12">
+            <div className="flex items-center gap-4 mb-12">
+              <div className="p-4 rounded-2xl bg-gray-900 shadow-xl">
+                <Briefcase className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Experience</h3>
             </div>
-            <h3 className="text-3xl md:text-4xl 3xl:text-5xl font-black text-gray-900">Education</h3>
+
+            <div className="relative border-l-2 border-gray-200 ml-6 pl-10 space-y-16">
+              {experiences.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="relative group"
+                >
+                  <div className="absolute -left-[51px] top-2 w-5 h-5 rounded-full border-4 border-white bg-purple-600 shadow-sm transition-transform group-hover:scale-125" />
+                  
+                  <div className="bg-white rounded-[2.5rem] p-8 md:p-10 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div className="flex flex-wrap justify-between items-start mb-6 gap-4">
+                      <div>
+                        <h4 className="text-2xl font-black text-gray-900 mb-1">{exp.title}</h4>
+                        <p className="text-lg font-bold text-purple-600">{exp.subtitle}</p>
+                      </div>
+                      <div className="flex flex-col items-start md:items-end gap-2 text-sm font-bold text-gray-400">
+                        <span className="flex items-center gap-2"><Calendar size={16} /> {exp.period}</span>
+                        <span className="flex items-center gap-2"><MapPin size={16} /> {exp.location}</span>
+                      </div>
+                    </div>
+                    
+                    <p className="text-gray-500 mb-8 leading-relaxed">{exp.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {exp.achievements.map((item, i) => (
+                        <div key={i} className="flex items-center gap-3">
+                          <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
+                          <span className="text-sm text-gray-700 font-medium">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
-          <div className="space-y-10 3xl:space-y-12">
-            {education.map((edu, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: index * 0.15 }}
-                className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-purple-100 p-8 md:p-12 3xl:p-16"
-              >
-                <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-6 3xl:gap-8">
-                  <div className="flex-1">
-                    <h4 className="text-2xl md:text-3xl 3xl:text-4xl font-black text-gray-900 mb-3">{edu.degree}</h4>
-                    <p className="text-xl md:text-2xl 3xl:text-3xl font-semibold text-purple-600 mb-4">{edu.school}</p>
-                    <p className="text-gray-600 leading-relaxed text-base md:text-lg 3xl:text-xl">{edu.description}</p>
-                  </div>
+          {/* EDUCATION COLUMN */}
+          <div className="lg:col-span-5 space-y-12">
+            <div className="flex items-center gap-4 mb-12">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 shadow-xl">
+                <GraduationCap className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Education</h3>
+            </div>
 
-                  <div className="text-left lg:text-right">
-                    <p className="text-lg md:text-xl 3xl:text-2xl font-semibold text-gray-900 flex items-center lg:justify-end gap-2">
-                      <span className="text-base 3xl:text-lg">📅</span> {edu.period}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+            <div className="space-y-8">
+              {education.map((edu, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  className="bg-gray-50 rounded-[2.5rem] p-8 md:p-10 border border-transparent hover:border-purple-200 hover:bg-white transition-all duration-500 group"
+                >
+                  <span className="inline-block px-4 py-1 rounded-full bg-white text-purple-600 text-[10px] font-black mb-4 shadow-sm uppercase tracking-widest">
+                    {edu.period}
+                  </span>
+                  <h4 className="text-2xl font-black text-gray-900 mb-2 leading-tight">
+                    {edu.degree}
+                  </h4>
+                  <p className="text-lg font-bold text-gray-400 mb-6 group-hover:text-purple-500 transition-colors">
+                    {edu.school}
+                  </p>
+                  <p className="text-gray-500 leading-relaxed">
+                    {edu.description}
+                  </p>
+                </motion.div>
+              ))}
+              
+              {/* Growth Callout */}
+              <div className="p-10 rounded-[2.5rem] bg-gray-900 text-white relative overflow-hidden group shadow-2xl">
+                <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-purple-500 opacity-20 blur-3xl group-hover:scale-150 transition-transform duration-700" />
+                <h5 className="text-xl font-black mb-2 relative z-10 flex items-center gap-2">
+                  <Sparkles className="text-purple-400" size={20} /> Continuous Growth
+                </h5>
+                <p className="text-gray-400 text-sm md:text-base relative z-10">Currently exploring advanced Distributed Systems and AI-integrated web solutions.</p>
+              </div>
+            </div>
           </div>
+
         </div>
       </div>
     </section>

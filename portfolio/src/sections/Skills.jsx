@@ -1,162 +1,140 @@
-// src/pages/Skills.jsx
 import { motion } from "framer-motion";
+import { 
+  Globe, 
+  Terminal, 
+  Database, 
+  Cloud, 
+  Cpu, 
+  Layers,
+  Sparkles
+} from "lucide-react";
 
 const skillGroups = [
   {
     title: "Frontend",
-    icon: "🌐",
-    iconBg: "from-blue-400 to-blue-600",
-    badgeBg: "bg-blue-50 text-blue-700 border border-blue-200",
-    skills: [
-      "HTML5",
-      "CSS3",
-      "JavaScript (ES6+)",
-      "React.js",
-      "Redux / Redux Toolkit",
-      "Vite",
-      "Tailwind CSS",
-      "Framer Motion",
-      "React Router",
-      "Axios",
-      "Lucide React",
-    ],
+    icon: <Globe className="w-8 h-8 3xl:w-12 3xl:h-12 text-white" />,
+    iconBg: "from-blue-600 to-cyan-400",
+    skills: ["React.js", "Redux Toolkit", "Tailwind CSS", "Framer Motion", "Vite", "Axios", "Next.js"],
   },
   {
     title: "Backend",
-    icon: "🖥️",
-    iconBg: "from-purple-400 to-purple-600",
-    badgeBg: "bg-purple-50 text-purple-700 border border-purple-200",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "Django",
-      "RESTful API Development",
-      "WebSockets",
-      "JWT Authentication",
-      "Payment Integration",
-    ],
+    icon: <Terminal className="w-8 h-8 3xl:w-12 3xl:h-12 text-white" />,
+    iconBg: "from-purple-600 to-indigo-600",
+    skills: ["Node.js", "Express.js", "Django", "RESTful APIs", "JWT Auth", "WebSockets", "Microservices"],
   },
   {
     title: "Databases",
-    icon: "🗄️",
-    iconBg: "from-pink-400 to-pink-600",
-    badgeBg: "bg-pink-50 text-pink-700 border border-pink-200",
-    skills: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "Supabase"],
+    icon: <Database className="w-8 h-8 3xl:w-12 3xl:h-12 text-white" />,
+    iconBg: "from-pink-600 to-rose-400",
+    skills: ["MongoDB", "PostgreSQL", "MySQL", "Supabase"],
   },
   {
-    title: "DevOps & Tools",
-    icon: "☁️",
-    iconBg: "from-cyan-400 to-cyan-600",
-    badgeBg: "bg-cyan-50 text-cyan-700 border border-cyan-200",
-    skills: [
-      "Git & GitHub",
-      "Docker",
-      "AWS (Basics)",
-      "Postman",
-      "VS Code",
-      "Vercel / Netlify / Render",
-    ],
+    title: "DevOps",
+    icon: <Cloud className="w-8 h-8 3xl:w-12 3xl:h-12 text-white" />,
+    iconBg: "from-cyan-500 to-blue-500",
+    skills: ["Git & GitHub", "Docker", "AWS", "Vercel", "Netlify", "CI/CD Pipelines"],
   },
   {
-    title: "Programming",
-    icon: "<>",
-    iconBg: "from-emerald-400 to-emerald-600",
-    badgeBg: "bg-emerald-50 text-emerald-700 border border-emerald-200",
-    skills: ["JavaScript", "Python", "C++", "Java", "SQL", "Bash"],
+    title: "Core Programming",
+    icon: <Cpu className="w-8 h-8 3xl:w-12 3xl:h-12 text-white" />,
+    iconBg: "from-emerald-500 to-teal-400",
+    skills: ["JavaScript (ES6+)", "Python", "C++", "Java", "SQL", "Bash Scripting"],
   },
   {
-    title: "Other",
-    icon: "🌐",
-    iconBg: "from-orange-400 to-orange-600",
-    badgeBg: "bg-orange-50 text-orange-700 border border-orange-200",
-    skills: ["Agile", "RESTful Design", "Authentication", "Testing", "Optimization"],
+    title: "Architecture",
+    icon: <Layers className="w-8 h-8 3xl:w-12 3xl:h-12 text-white" />,
+    iconBg: "from-orange-500 to-amber-400",
+    skills: ["Agile/Scrum", "System Design", "UI/UX Optimization", "Unit Testing", "TDD"],
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 }
+  }
+};
+
+const cardVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: "easeOut" } }
+};
+
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="
-        bg-white
-        py-20 md:py-24 lg:py-32
-        px-6 md:px-10 lg:px-16 2xl:px-24 3xl:px-32
-      "
-    >
-      <div className="mx-auto max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[1900px]">
-        {/* TITLE */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 md:mb-20"
-        >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl 3xl:text-8xl font-black mb-6 bg-gradient-to-r from-gray-900 via-purple-900 to-purple-600 bg-clip-text text-transparent">
-            Technical Skills
-          </h2>
-          <p className="text-lg md:text-xl lg:text-2xl 3xl:text-3xl text-gray-600 max-w-3xl 3xl:max-w-4xl mx-auto">
-            Comprehensive expertise across modern web development technologies
-          </p>
-        </motion.div>
+    <section id="skills" className="relative bg-[#fdf4ff] py-12 md:py-12 px-6 overflow-hidden">
+      
+      {/* Decorative Background Element */}
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] bg-purple-50 rounded-full blur-[120px] pointer-events-none opacity-50 -z-10" />
 
-        {/* GRID — Equal height cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-10 lg:gap-16 3xl:gap-20">
-          {skillGroups.map((group, index) => (
+      <div className="mx-auto max-w-[1440px] 3xl:max-w-[2000px]">
+        
+        {/* SMART & MODERN HEADER */}
+        <div className="relative mb-24 flex flex-col items-center text-center">
+          {/* Glass Badge */}
+         
+
+          {/* Title with Kinetic Underline */}
+          <div className="relative inline-block mb-6">
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight text-gray-900">
+              Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400">Stack</span><span className="text-purple-600">.</span>
+            </h2>
+            <motion.div 
+              initial={{ width: 0 }}
+              whileInView={{ width: "100%" }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="absolute -bottom-2 left-0 h-1.5 bg-gradient-to-r from-purple-600 to-orange-400/20 rounded-full"
+            />
+          </div>
+
+          <p className="text-lg md:text-xl text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
+            A versatile set of tools and languages tailored for building <span className="text-gray-900 font-bold">performant, user-centric</span> applications.
+          </p>
+        </div>
+
+        {/* SKILLS BENTO GRID */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 3xl:gap-12"
+        >
+          {skillGroups.map((group) => (
             <motion.div
               key={group.title}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: index * 0.08 }}
-              viewport={{ once: true }}
-              className="group"
+              variants={cardVariants}
+              whileHover={{ y: -10 }}
+              className="group relative flex flex-col h-full bg-white/60 backdrop-blur-sm rounded-[2.5rem] border border-gray-100 p-8 3xl:p-16 hover:bg-white transition-all duration-500 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)]"
             >
-              {/* ✅ EQUAL HEIGHT CARD — using flex-column with grow */}
-              <div className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 p-8 3xl:p-10 flex flex-col h-full">
-                {/* ICON */}
-                <div
-                  className={`
-                    w-20 h-20 3xl:w-24 3xl:h-24
-                    mx-auto mb-6
-                    rounded-3xl
-                    bg-gradient-to-br ${group.iconBg}
-                    flex items-center justify-center
-                    shadow-xl
-                    group-hover:scale-110
-                    transition-transform duration-500
-                  `}
-                >
-                  <span className="text-4xl 3xl:text-5xl text-white">
-                    {group.icon}
-                  </span>
+              <div className="flex items-center gap-6 mb-8">
+                <div className={`p-4 3xl:p-6 rounded-3xl bg-gradient-to-br ${group.iconBg} shadow-xl group-hover:rotate-6 transition-transform duration-500`}>
+                  {group.icon}
                 </div>
-
-                {/* TITLE */}
-                <h3 className="text-xl md:text-2xl 3xl:text-3xl font-bold text-gray-900 mb-6 text-center">
+                <h3 className="text-2xl 3xl:text-5xl font-black text-gray-900 tracking-tight">
                   {group.title}
                 </h3>
+              </div>
 
-                {/* SKILLS — FLEXIBLE, GROWS TO FILL SPACE */}
-                <div className="mt-auto flex flex-wrap gap-3 justify-center">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className={`
-                        px-4 py-2 3xl:px-5 3xl:py-2.5
-                        ${group.badgeBg}
-                        rounded-full
-                        font-medium
-                        text-xs sm:text-sm 3xl:text-base
-                        shadow-sm
-                      `}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-3 3xl:gap-5">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-5 py-2.5 3xl:px-8 3xl:py-4 rounded-2xl text-sm 3xl:text-2xl font-bold bg-white border border-gray-100 text-gray-600 hover:text-purple-600 hover:border-purple-200 hover:shadow-sm transition-all duration-300 cursor-default"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-auto pt-10 flex justify-end">
+                 <div className="w-12 h-1 bg-gray-200 rounded-full group-hover:w-20 group-hover:bg-purple-500 transition-all duration-500" />
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

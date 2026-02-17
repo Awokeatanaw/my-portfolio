@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin, Send, Loader2, Sparkles } from "lucide-react";
 import toast from "react-hot-toast";
 import emailjs from "@emailjs/browser";
 import { useRef, useState } from "react";
@@ -40,148 +40,146 @@ export default function Contact() {
       label: "Email",
       value: "awokeatanaw12@gmail.com",
       href: "mailto:awokeatanaw12@gmail.com",
+      color: "from-purple-500 to-indigo-500",
     },
     {
       icon: Phone,
       label: "Phone",
       value: "+251 948 860 288",
       href: "tel:+251948860288",
+      color: "from-pink-500 to-rose-500",
     },
     {
       icon: MapPin,
       label: "Location",
       value: "Addis Ababa, Ethiopia",
+      color: "from-blue-500 to-cyan-500",
     },
   ];
 
   return (
-    <section
-      id="contact"
-      className="py-16 md:py-20 lg:py-28 px-6 md:px-10 lg:px-16 2xl:px-24 3xl:px-32 bg-white"
-    >
-      <div className="mx-auto max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[1900px]">
+    <section id="contact" className="relative py-12 px-6 bg-[#fdf4ff] overflow-hidden">
+      
+      {/* Background Blobs */}
+      <div className="absolute top-1/4 -right-20 w-96 h-96 bg-purple-100 rounded-full blur-[120px] opacity-50 -z-10" />
+      <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-pink-100 rounded-full blur-[120px] opacity-50 -z-10" />
 
-        {/* Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
-        >
-          <h2 className="text-6xl lg:text-7xl 3xl:text-8xl font-black mb-6 bg-gradient-to-r from-gray-900 via-purple-900 to-purple-600 bg-clip-text text-transparent">
-            Get In Touch
-          </h2>
-          <p className="text-xl 3xl:text-2xl text-gray-600 max-w-3xl 3xl:max-w-5xl mx-auto">
-            Let’s build something amazing together.
-          </p>
-        </motion.div>
+      <div className="mx-auto max-w-6xl">
+        
+        {/* SMART & MODERN HEADER */}
+        <div className="relative mb-20 flex flex-col items-center text-center">
+          {/* Floating Badge */}
+          
 
-        <div className="grid lg:grid-cols-2 gap-16 3xl:gap-24">
+          {/* Main Title with Animated Underline */}
+          <div className="relative inline-block">
+            <h2 className="text-5xl md:text-7xl font-black tracking-tight text-gray-900">
+              Contact<span className="text-purple-600">.</span>
+            </h2>
+            <motion.div 
+              initial={{ width: 0 }}
+              whileInView={{ width: "100%" }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="absolute -bottom-2 left-0 h-1.5 bg-gradient-to-r from-purple-600/40 to-transparent rounded-full"
+            />
+          </div>
 
-          {/* LEFT */}
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+
+          {/* LEFT: INFO TILES */}
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-12"
+            viewport={{ once: true }}
+            className="lg:col-span-5 space-y-6"
           >
-            <div>
-              <h3 className="text-4xl 3xl:text-5xl font-black mb-4">Let’s Talk</h3>
-              <p className="text-gray-600 3xl:text-xl">
-                Feel free to reach out for projects, ideas, or collaborations.
-              </p>
-            </div>
-
-            <div className="space-y-6 3xl:space-y-8">
-              {contactInfo.map((item, i) => (
-                <motion.a
-                  key={i}
-                  href={item.href || "#"}
-                  whileHover={{ x: 10 }}
-                  className="flex items-center gap-5 p-6 3xl:p-8 bg-gray-50 rounded-3xl border hover:bg-purple-50 transition"
-                >
-                  <div className="p-4 3xl:p-6 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl text-white">
-                    <item.icon className="w-7 h-7 3xl:w-9 3xl:h-9" />
-                  </div>
-                  <div>
-                    <p className="text-sm 3xl:text-base text-gray-500">{item.label}</p>
-                    <p className="font-semibold 3xl:text-lg">{item.value}</p>
-                  </div>
-                </motion.a>
-              ))}
-            </div>
-
-            <div className="flex gap-6 3xl:gap-8">
+            {contactInfo.map((item, i) => (
               <motion.a
-                href="https://github.com/Awokeatanaw"
-                target="_blank"
-                whileHover={{ y: -6 }}
-                className="p-5 3xl:p-6 bg-gray-50 rounded-3xl hover:bg-purple-500 hover:text-white transition"
+                key={i}
+                href={item.href || "#"}
+                whileHover={{ y: -5 }}
+                className="flex items-center gap-5 p-6 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-md transition-all group"
               >
-                <Github className="w-8 h-8 3xl:w-10 3xl:h-10" />
+                <div className={`p-4 bg-gradient-to-br ${item.color} rounded-2xl text-white shadow-md group-hover:rotate-3 transition-transform`}>
+                  <item.icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5">{item.label}</p>
+                  <p className="text-base font-bold text-gray-800">{item.value}</p>
+                </div>
               </motion.a>
+            ))}
 
-              <motion.a
-                href="https://www.linkedin.com/in/awoke-atanaw-6671a9360"
-                target="_blank"
-                whileHover={{ y: -6 }}
-                className="p-5 3xl:p-6 bg-gray-50 rounded-3xl hover:bg-purple-500 hover:text-white transition"
-              >
-                <Linkedin className="w-8 h-8 3xl:w-10 3xl:h-10" />
-              </motion.a>
+            {/* Social Links Bar */}
+            <div className="flex items-center justify-between p-6 bg-gray-900 rounded-[2rem] text-white">
+               <span className="text-xs font-bold uppercase tracking-widest text-gray-400">Follow Me</span>
+               <div className="flex gap-3">
+                  <a href="https://github.com/Awokeatanaw" target="_blank" rel="noreferrer" className="p-3 bg-gray-800 rounded-xl hover:bg-purple-600 transition-colors">
+                    <Github size={20} />
+                  </a>
+                  <a href="https://www.linkedin.com/in/awoke-atanaw-6671a9360" target="_blank" rel="noreferrer" className="p-3 bg-gray-800 rounded-xl hover:bg-blue-600 transition-colors">
+                    <Linkedin size={20} />
+                  </a>
+               </div>
             </div>
           </motion.div>
 
-          {/* RIGHT FORM */}
+          {/* RIGHT: SMART FORM */}
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="bg-white rounded-3xl shadow-2xl p-10 md:p-12 3xl:p-16 border"
+            viewport={{ once: true }}
+            className="lg:col-span-7 bg-white rounded-[2.5rem] shadow-xl p-8 md:p-12 border border-gray-100"
           >
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6 3xl:space-y-8">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-gray-900 ml-2 uppercase tracking-tighter">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="awoke At"
+                    className="w-full px-6 py-4 rounded-xl bg-gray-50 border-none focus:ring-4 focus:ring-purple-100 transition-all outline-none"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-gray-900 ml-2 uppercase tracking-tighter">Email Address</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="awe@example.com"
+                    className="w-full px-6 py-4 rounded-xl bg-gray-50 border-none focus:ring-4 focus:ring-purple-100 transition-all outline-none"
+                  />
+                </div>
+              </div>
 
-              <input
-                type="text"
-                name="name"
-                required
-                placeholder="Your Name"
-                className="w-full px-6 py-4 3xl:px-8 3xl:py-6 rounded-2xl border focus:ring-4 focus:ring-purple-100 text-base 3xl:text-lg"
-              />
-
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="Your Email"
-                className="w-full px-6 py-4 3xl:px-8 3xl:py-6 rounded-2xl border focus:ring-4 focus:ring-purple-100 text-base 3xl:text-lg"
-              />
-
-              <textarea
-                name="message"
-                rows="6"
-                required
-                placeholder="Your Message"
-                className="w-full px-6 py-4 3xl:px-8 3xl:py-6 rounded-2xl border resize-none focus:ring-4 focus:ring-purple-100 text-base 3xl:text-lg"
-              />
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-gray-900 ml-2 uppercase tracking-tighter">Your Message</label>
+                <textarea
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell me about your project..."
+                  className="w-full px-6 py-4 rounded-xl bg-gray-50 border-none resize-none focus:ring-4 focus:ring-purple-100 transition-all outline-none"
+                />
+              </div>
 
               <button
                 type="submit"
                 disabled={isSending}
-                className="w-full py-5 3xl:py-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xl 3xl:text-2xl font-bold rounded-2xl shadow-lg hover:scale-[1.02] transition relative overflow-hidden flex items-center justify-center gap-4"
+                className="w-full py-5 bg-gray-900 text-white font-bold rounded-xl shadow-lg hover:bg-purple-600 transition-all flex items-center justify-center gap-3 group disabled:opacity-70"
               >
                 {isSending ? (
-                  <motion.span
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                    className="text-3xl 3xl:text-4xl"
-                  >
-                    ↻
-                  </motion.span>
+                  <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (
                   <>
                     Send Message
-                    <span className="text-2xl 3xl:text-3xl">✈️</span>
+                    <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </>
                 )}
               </button>

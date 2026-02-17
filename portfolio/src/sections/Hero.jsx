@@ -1,117 +1,125 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Sparkles, Database, Code2, Globe, Cpu } from "lucide-react";
 
+const CubeFace = ({ children, transformClass, borderClass }) => (
+  <div className={`absolute w-28 h-28 md:w-40 md:h-40 rounded-[1.5rem] flex flex-col items-center justify-center bg-white shadow-cube border-[3px] transition-all duration-500 ${transformClass} ${borderClass}`}>
+    {children}
+  </div>
+);
 export default function Hero() {
+  const fadeUp = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0 }
+  };
+
   return (
-    <section
-      id="home"
-      className="
-        relative min-h-screen w-full
-        flex items-center
-        px-6 md:px-10 lg:px-16 2xl:px-32 3xl:px-40 4xl:px-56
-        pt-24 md:pt-28
-        overflow-hidden bg-white
-      "
-    >
-      {/* Background decorations */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] 2xl:w-[700px] 2xl:h-[700px] 3xl:w-[900px] 3xl:h-[900px] bg-gradient-to-br from-purple-300/20 to-pink-300/20 rounded-full blur-3xl translate-x-48 -translate-y-48" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] 2xl:w-[700px] 2xl:h-[700px] 3xl:w-[900px] 3xl:h-[900px] bg-gradient-to-tr from-purple-400/20 to-pink-400/20 rounded-full blur-3xl -translate-x-48 translate-y-48" />
-      </div>
+    <section id="home" className="relative min-h-screen w-full flex items-center bg-[#fdf4ff] overflow-hidden px-6 lg:px-16 mb-4">
+      
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-1/4 h-full bg-gradient-to-l from-purple-50/50 to-transparent -z-10" />
+      
+      <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[0.3fr_0.7fr] gap-6 lg:gap-10 items-center">
+        
+        {/* LEFT SIDE (30% WIDTH) - CUBE WITH HOVER PAUSE */}
+        <div className="flex justify-center lg:justify-start perspective-[1200px] order-2 lg:order-1 lg:pr-4">
+          {/* ADDED: hover:[animation-play-state:paused] and cursor-pointer */}
+          <div className="relative w-28 h-28 md:w-40 md:h-40 [transform-style:preserve-3d] animate-spin-slow hover:[animation-play-state:paused] cursor-pointer">
+            
+            {/* Front: MongoDB */}
+            <CubeFace 
+              borderClass="border-green-400" 
+              transformClass="[transform:rotateY(0deg)_translateZ(70px)] md:[transform:rotateY(0deg)_translateZ(100px)]"
+            >
+              <Database className="text-green-500 mb-1 w-5 h-5 md:w-7 md:h-7" />
+              <span className="text-gray-900 font-black text-[10px] md:text-xs">MongoDB</span>
+            </CubeFace>
 
-      {/* Content wrapper */}
-      <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-        className="
-          w-full
-          max-w-[1600px] 2xl:max-w-[1800px] 3xl:max-w-[2000px] 4xl:max-w-[2200px]
-          mx-auto
-          grid place-items-center
-          text-center
-        "
-      >
-        {/* Name */}
+            {/* Back: React */}
+            <CubeFace 
+              borderClass="border-blue-400" 
+              transformClass="[transform:rotateY(180deg)_translateZ(70px)] md:[transform:rotateY(180deg)_translateZ(110px)]"
+            >
+              <Globe className="text-blue-500 mb-1 w-5 h-5 md:w-7 md:h-7" />
+              <span className="text-gray-900 font-black text-[10px] md:text-xs">React</span>
+            </CubeFace>
+
+            {/* Right: Express */}
+            <CubeFace 
+              borderClass="border-purple-400" 
+              transformClass="[transform:rotateY(90deg)_translateZ(70px)] md:[transform:rotateY(90deg)_translateZ(100px)]"
+            >
+              <Code2 className="text-purple-500 mb-1 w-5 h-5 md:w-7 md:h-7" />
+              <span className="text-gray-900 font-black text-[10px] md:text-xs">Express.js</span>
+            </CubeFace>
+
+            {/* Left: Node */}
+            <CubeFace 
+              borderClass="border-emerald-500" 
+              transformClass="[transform:rotateY(-90deg)_translateZ(70px)] md:[transform:rotateY(-90deg)_translateZ(100px)]"
+            >
+              <Cpu className="text-emerald-600 mb-1 w-5 h-5 md:w-7 md:h-7" />
+              <span className="text-gray-900 font-black text-[10px] md:text-xs">Node.js</span>
+            </CubeFace>
+
+            {/* TOP FACE: MERN STACK */}
+            <div className="absolute w-28 h-28 md:w-40 md:h-40 rounded-[1.5rem] bg-white flex flex-col items-center justify-center border-[3px] border-purple-200 shadow-cube [transform:rotateX(90deg)_translateZ(70px)] md:[transform:rotateX(90deg)_translateZ(100px)]">
+              <span className="text-black font-black text-xs md:text-lg tracking-widest leading-none">MERN</span>
+              <span className="text-black font-bold text-[10px] md:text-sm tracking-[0.3em] mt-1 opacity-70">STACK</span>
+            </div>
+
+            {/* Bottom Face */}
+            <div className="absolute w-28 h-28 md:w-40 md:h-40 rounded-[1.5rem] bg-gray-50 [transform:rotateX(-90deg)_translateZ(70px)] md:[transform:rotateX(-90deg)_translateZ(100px)]" />
+          </div>
+        </div>
+
+        {/* RIGHT SIDE (70% WIDTH) - CONTENT */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 1 }}
-          className="mb-8"
+          initial="hidden"
+          animate="visible"
+          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+          className="text-center lg:text-left order-1 lg:order-2"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold text-gray-800">
-            Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent font-extrabold">
-              Awoke Atanaw
+          {/* ... Rest of your content stays the same ... */}
+          <motion.div variants={fadeUp} className="mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 text-purple-600 font-bold tracking-widest uppercase text-[10px] md:text-xs border border-purple-100 shadow-sm">
+               Hi, I'm Awoke Atanaw
             </span>
-          </h2>
+          </motion.div>
+
+          <motion.h1 
+            variants={fadeUp}
+            className="text-3xl md:text-5xl 2xl:text-6xl font-black text-gray-900 leading-[1.05] tracking-tighter mb-8"
+          >
+            Full-Stack MERN  <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400">
+              Web Developer.
+            </span>
+          </motion.h1>
+
+          <motion.p 
+            variants={fadeUp}
+            className="text-gray-500 text-base md:text-xl max-w-2xl mx-auto lg:mx-0 mb-12 leading-relaxed"
+          >
+            I build modern, scalable web applications using the MERN stack. Focused on clean UI <span className="text-gray-900 font-bold underline decoration-purple-300">secure backend architecture</span> and high-performance APIs.
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
+            <a
+              href="#projects"
+              className="group flex items-center gap-3 px-10 py-4 bg-gray-900 text-white rounded-2xl font-bold text-base hover:bg-purple-600 transition-all shadow-xl active:scale-95"
+            >
+              Explore My Work <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="#contact"
+              className="px-10 py-4 bg-white border-2 border-gray-100 rounded-2xl font-bold text-base text-gray-600 hover:border-purple-600 hover:text-purple-600 transition-all active:scale-95"
+            >
+              Let's Talk
+            </a>
+          </motion.div>
         </motion.div>
 
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl 3xl:text-8xl font-extrabold mb-6"
-        >
-          <span className="bg-gradient-to-r from-purple-600 via-purple-500 to-pink-600 bg-clip-text text-transparent">
-            MERN Stack Web Developer
-          </span>
-        </motion.h1>
-
-        {/* Sub-headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 1 }}
-          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl 3xl:text-6xl font-bold text-gray-900 leading-tight mb-10"
-        >
-          I build modern, scalable,
-          <br className="hidden sm:inline" />
-          and secure web applications
-          <br className="hidden sm:inline" />
-          using React, Node.js, Express, and MongoDB.
-        </motion.h2>
-
-        {/* Intro */}
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 1 }}
-          className="
-            text-base sm:text-lg md:text-xl lg:text-2xl 3xl:text-3xl
-            text-gray-600
-            max-w-[1200px] 2xl:max-w-[1400px] 3xl:max-w-[1600px]
-            mb-16
-            leading-relaxed
-          "
-        >
-          I specialize in developing e-commerce platforms, job portals, and
-          management systems with clean UI, strong backend logic, and real-world
-          features like authentication and payment integration.
-        </motion.p>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 1 }}
-          className="flex flex-col sm:flex-row gap-6 justify-center"
-        >
-          <a
-            href="#projects"
-            className="px-10 py-5 text-lg md:text-xl 3xl:text-2xl font-bold text-white rounded-full bg-gradient-to-r from-purple-600 to-pink-600 shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
-          >
-            View Projects
-          </a>
-          <a
-            href="#contact"
-            className="px-10 py-5 text-lg md:text-xl 3xl:text-2xl font-bold text-purple-600 rounded-full border-2 border-purple-600 hover:bg-purple-600 hover:text-white transition-all duration-300"
-          >
-            Contact Me
-          </a>
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
