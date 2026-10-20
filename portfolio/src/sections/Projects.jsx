@@ -7,6 +7,7 @@ import ecommerceImg from "../assets/ecomerce.png";
 import jobportalImg from "../assets/jobportal.png";
 import adminDashboardImg from "../assets/admindashboard.png";
 import librarymanagementImg from "../assets/librarymanagement.png";
+import elearningImg from "../assets/e-learning.png";
 
 const projects = [
   {
@@ -52,6 +53,26 @@ const projects = [
     liveLink: "https://library-management-demo.vercel",
     image: librarymanagementImg,
     color: "from-emerald-500 to-teal-600",
+  },
+  {
+    title: "E-Learning Platform",
+    category: "Full Stack Web Application",
+    description: "A full-stack e-learning platform where students can enroll in courses, watch video lectures, take quizzes, track learning progress, and earn certificates. Educators can create and manage courses, chapters, and lessons.",
+    features: [
+      "Student and educator role-based access",
+      "Course creation and management",
+      "Video lectures and course chapters",
+      "Interactive quizzes and question banks",
+      "Student progress tracking",
+      "Course ratings and reviews",
+      "Certificates of completion",
+      "Authentication with Clerk",
+    ],
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Clerk"],
+    codeLink: "https://github.com/Awokeatanaw/E-learning.git",
+    liveLink: "https://e-learning-demo.vercel.app",
+    image: elearningImg,
+    color: "from-indigo-500 to-purple-600",
   },
 ];
 

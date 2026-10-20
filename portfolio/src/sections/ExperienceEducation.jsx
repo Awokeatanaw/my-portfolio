@@ -4,7 +4,7 @@ import { Briefcase, GraduationCap, Calendar, MapPin, CheckCircle2, Sparkles } fr
 const experiences = [
   {
     title: "Full Stack Web Developer",
-    subtitle: "Freelance & Academic Projects",
+    subtitle: " Academic Projects",
     period: "2022 – Present",
     location: "Remote / Wollo",
     description: "Designed and implemented full-stack web applications with a focus on security, scalability, and maintainable code.",
@@ -17,16 +17,19 @@ const experiences = [
   },
   {
     title: "Full Stack Developer Intern",
-    subtitle: "Job Portal Platform Project",
-    period: "2023",
-    location: "On-site",
-    description: "Specialized in role-based access control and real-time database management during an intensive internship.",
-    achievements: [
-      "Developed frontend using React and Tailwind CSS",
-      "Built backend services using Supabase Realtime",
-      "Implemented Job Seeker vs Employer Auth flows",
-      "Collaborated on production-ready documentation"
-    ],
+  subtitle: "E-Learning Platform Project",
+  period: "2023",
+  location: "On-site",
+  description:
+    "Contributed to the development of a full-stack e-learning platform that enables students to access online courses and video lectures while allowing educators to create and manage learning content.",
+  achievements: [
+    "Developed responsive user interfaces using React and Tailwind CSS",
+    "Built backend APIs using Node.js and Express.js",
+    "Integrated MongoDB for course and user data management",
+    "Implemented authentication and role-based access using Clerk",
+    "Worked on course chapters, video lectures, and learning content",
+    "Contributed to quizzes and student learning progress features"
+  ],
   },
 ];
 
