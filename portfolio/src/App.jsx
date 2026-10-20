@@ -9,7 +9,7 @@ import Navbar from './components/Navbar.jsx';
 
 export default function App() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative overflow-x-hidden">
       <Navbar />
       <Hero />
       <About />

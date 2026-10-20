@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import myphoto from "../assets/myphoto.jpg";
-import { Sparkles, Zap, Shield, Rocket } from "lucide-react";
+import { Zap, Shield, Rocket } from "lucide-react";
 
 export default function About() {
   const highlights = [
@@ -10,30 +10,30 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="relative w-full bg-[#fdf4ff] py-12 md:py-12 px-6 overflow-hidden">
+    <section id="about" className="relative w-full overflow-hidden bg-[var(--bg-primary)] px-6 py-16 transition-colors duration-300 md:py-20">
       
       {/* Background Decor */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-purple-100/40 blur-[120px] rounded-full -translate-x-1/2 -translate-y-1/2 -z-10" />
+      <div className="absolute left-0 top-0 -z-10 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-300/15 blur-[120px] dark:bg-indigo-500/10" />
 
       <div className="max-w-6xl mx-auto">
         
         {/* SMART & MODERN HEADER */}
         <div className="relative mb-20 flex flex-col items-center text-center">
           <div className="relative inline-block mb-6">
-            <h2 className="text-4xl md:text-6xl font-black tracking-tight text-gray-900">
-              About <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">Me</span><span className="text-purple-600">.</span>
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              About <span className="text-gradient-brand">Me</span><span className="text-indigo-600 dark:text-indigo-400">.</span>
             </h2>
-            <motion.div 
+            <Motion.div
               initial={{ width: 0 }}
               whileInView={{ width: "100%" }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="absolute -bottom-2 left-0 h-1.5 bg-gradient-to-r from-purple-600 to-pink-500/20 rounded-full"
+              className="absolute -bottom-2 left-0 h-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-400/20"
             />
           </div>
 
-          <p className="text-lg md:text-xl text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
-            A developer who balances <span className="text-gray-900 font-bold">architectural rigor</span> with a passion for <span className="text-gray-900 font-bold">seamless user experiences.</span>
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 font-medium max-w-2xl mx-auto leading-relaxed">
+            A developer who balances <span className="text-slate-900 dark:text-white font-bold">architectural rigor</span> with a passion for <span className="text-slate-900 dark:text-white font-bold">seamless user experiences.</span>
           </p>
         </div>
 
@@ -41,34 +41,34 @@ export default function About() {
         <div className="flex flex-col md:flex-row gap-8 items-stretch mb-12">
           
           {/* Main Content Box */}
-          <motion.div 
+          <Motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex-[2] bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-10 lg:p-14 flex flex-col justify-center relative overflow-hidden group"
+            className="card-surface relative flex-[2] flex flex-col justify-center overflow-hidden rounded-[2.5rem] p-10 lg:p-14 group"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-purple-100 transition-colors duration-700" />
+            <div className="absolute -right-16 -top-16 h-32 w-32 rounded-full bg-indigo-200/50 blur-3xl transition-colors duration-700 group-hover:bg-indigo-300/60 dark:bg-indigo-500/15 dark:group-hover:bg-indigo-400/25" />
             
-            <div className="space-y-6 text-gray-500 text-lg md:text-xl leading-relaxed relative z-10">
+            <div className="relative z-10 space-y-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300 md:text-xl">
               <p>
-                I design and build modern, scalable web applications with a strong focus on <span className="text-gray-900 font-bold">clean user interfaces</span>, <span className="text-gray-900 font-bold">secure backend architecture</span>, and <span className="text-gray-900 font-bold">high-performance APIs</span>. My goal is to create digital solutions that are efficient, user-friendly, and production-ready.
+                I design and build modern, scalable web applications with a strong focus on <span className="font-bold text-slate-900 dark:text-white">clean user interfaces</span>, <span className="font-bold text-slate-900 dark:text-white">secure backend architecture</span>, and <span className="font-bold text-slate-900 dark:text-white">high-performance APIs</span>. My goal is to create digital solutions that are efficient, user-friendly, and production-ready.
               </p>
               <p>
-                I specialize in full-stack development using the <span className="italic font-medium text-gray-700">MERN ecosystem</span> and complementary technologies such as <span className="italic font-medium text-gray-700">Django</span> and <span className="italic font-medium text-gray-700">PostgreSQL</span>. I enjoy transforming complex ideas into intuitive, real-world software products.
+                I specialize in full-stack development using the <span className="italic font-medium text-slate-800 dark:text-slate-100">MERN ecosystem</span> and complementary technologies such as <span className="italic font-medium text-slate-800 dark:text-slate-100">Django</span> and <span className="italic font-medium text-slate-800 dark:text-slate-100">PostgreSQL</span>. I enjoy transforming complex ideas into intuitive, real-world software products.
               </p>
               <div className="pt-4 flex flex-wrap gap-4">
-                <span className="px-4 py-2 rounded-xl bg-purple-50 text-purple-700 text-sm font-black border border-purple-100 uppercase tracking-tighter">Full-Stack Developer</span>
-                <span className="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 text-sm font-black border border-pink-100 uppercase tracking-tighter">Solution Architect</span>
+                <span className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-black uppercase tracking-tighter text-indigo-700 dark:border-indigo-400/20 dark:bg-indigo-400/10 dark:text-indigo-200">Full-Stack Developer</span>
+                <span className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-black uppercase tracking-tighter text-violet-700 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-200">Solution Architect</span>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* Profile Image Box */}
-          <motion.div 
+          <Motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex-1 max-w-[320px] bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-3 self-center md:self-auto"
+            className="card-surface flex-1 max-w-[320px] self-center rounded-[2.5rem] p-3 md:self-auto"
           >
             <div className="aspect-square w-full rounded-[2.1rem] overflow-hidden relative group">
               <img 
@@ -78,29 +78,29 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-purple-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
 
         {/* BOTTOM ROW: FEATURE HIGHLIGHTS */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {highlights.map((item, i) => (
-            <motion.div
+            <Motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
               whileHover={{ y: -5 }}
-              className="bg-white/60 backdrop-blur-sm p-8 rounded-[2.2rem] border border-gray-100 flex items-center gap-5 hover:bg-white transition-all shadow-sm hover:shadow-md group"
+              className="card-surface flex items-center gap-5 rounded-[2.2rem] p-8 group"
             >
-              <div className="p-4 bg-gray-50 rounded-2xl group-hover:bg-white group-hover:shadow-inner transition-all duration-500">
+              <div className="rounded-2xl bg-slate-100 p-4 transition-all duration-500 group-hover:bg-white group-hover:shadow-inner dark:bg-slate-800 dark:group-hover:bg-slate-700">
                 {item.icon}
               </div>
               <div>
-                <h4 className="font-black text-gray-900 tracking-tight">{item.title}</h4>
-                <p className="text-sm text-gray-500 font-medium">{item.desc}</p>
+                <h4 className="font-black tracking-tight text-slate-900 dark:text-white">{item.title}</h4>
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{item.desc}</p>
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
 

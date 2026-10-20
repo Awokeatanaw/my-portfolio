@@ -1,31 +1,43 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      // --- UPDATED CUBE ANIMATION ---
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
       keyframes: {
         spinCube: {
-          // -20deg provides the tilted "downward" look seen in your reference images
           '0%': { transform: 'rotateX(-20deg) rotateY(0deg)' },
           '100%': { transform: 'rotateX(-20deg) rotateY(360deg)' },
-        }
+        },
+        floatSlow: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
       },
       animation: {
-        'spin-slow': 'spinCube 12s linear infinite', // Slightly slower for a more premium feel
+        'spin-slow': 'spinCube 14s linear infinite',
         'spin-fast': 'spinCube 4s linear infinite',
+        'float-slow': 'floatSlow 6s ease-in-out infinite',
       },
-      // ------------------------------
-      
       colors: {
-        primary: '#9333ea',      // Deep purple
-        accent: '#ec4899',       // Pink
-        background: '#fdf4ff',   // Light background
-        darkText: '#1e1b4b',
-        mutedText: '#64748b',
-        frontendBg: '#e0e7ff',   // Light blue for Frontend badges
-        backendBg: '#f3e8ff',    // Light purple for Backend
-        databaseBg: '#fce7f3',   // Light pink for Databases
+        primary: '#4f46e5',      // Indigo 600
+        accent: '#0ea5e9',       // Sky 500
+        background: 'var(--bg-primary)',
+        surface: 'var(--surface-card)',
+        'surface-muted': 'var(--surface-muted)',
+        'text-primary': 'var(--text-primary)',
+        'text-secondary': 'var(--text-secondary)',
+        'text-muted': 'var(--text-muted)',
+        'border-subtle': 'var(--border-subtle)',
+        darkText: '#0f172a',     // Slate 900
+        mutedText: '#64748b',    // Slate 500
+        frontendBg: '#e0e7ff',
+        backendBg: '#ede9fe',
+        databaseBg: '#e0f2fe',
       },
       screens: {
         'xs': '375px',
@@ -62,10 +74,12 @@ export default {
         '12xl': ['12rem', '1'],
       },
       boxShadow: {
-        '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.3)',
-        '4xl': '0 45px 70px -20px rgba(0, 0, 0, 0.35)',
-        // Added a soft purple shadow specifically for the floating cube faces
-        'cube': '0 20px 50px rgba(147, 51, 234, 0.15)',
+        '3xl': '0 35px 60px -15px rgba(15, 23, 42, 0.25)',
+        '4xl': '0 45px 70px -20px rgba(15, 23, 42, 0.35)',
+        'cube': '0 20px 50px rgba(79, 70, 229, 0.18)',
+        'glow': '0 0 40px -10px rgba(99, 102, 241, 0.35)',
+        'card': '0 10px 30px -10px rgba(15, 23, 42, 0.06)',
+        'card-hover': '0 25px 50px -12px rgba(79, 70, 229, 0.14)',
       },
     },
   },

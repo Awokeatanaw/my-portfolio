@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { 
   Globe, 
   Terminal, 
@@ -6,7 +6,6 @@ import {
   Cloud, 
   Cpu, 
   Layers,
-  Sparkles
 } from "lucide-react";
 
 const skillGroups = [
@@ -63,10 +62,10 @@ const cardVariants = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative bg-[#fdf4ff] py-12 md:py-12 px-6 overflow-hidden">
+    <section id="skills" className="relative overflow-hidden bg-[var(--bg-secondary)] px-6 py-16 transition-colors duration-300 md:py-20">
       
       {/* Decorative Background Element */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] bg-purple-50 rounded-full blur-[120px] pointer-events-none opacity-50 -z-10" />
+      <div className="pointer-events-none absolute right-0 top-0 -z-10 h-[600px] w-[600px] translate-x-1/4 -translate-y-1/2 rounded-full bg-indigo-300/15 opacity-50 blur-[120px] dark:bg-indigo-500/10" />
 
       <div className="mx-auto max-w-[1440px] 3xl:max-w-[2000px]">
         
@@ -77,25 +76,25 @@ export default function Skills() {
 
           {/* Title with Kinetic Underline */}
           <div className="relative inline-block mb-6">
-            <h2 className="text-4xl md:text-6xl font-black tracking-tight text-gray-900">
-              Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400">Stack</span><span className="text-purple-600">.</span>
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Technical <span className="text-gradient-brand">Stack</span><span className="text-indigo-600 dark:text-indigo-400">.</span>
             </h2>
-            <motion.div 
+            <Motion.div
               initial={{ width: 0 }}
               whileInView={{ width: "100%" }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="absolute -bottom-2 left-0 h-1.5 bg-gradient-to-r from-purple-600 to-orange-400/20 rounded-full"
+              className="absolute -bottom-2 left-0 h-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-400/20"
             />
           </div>
 
-          <p className="text-lg md:text-xl text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
-            A versatile set of tools and languages tailored for building <span className="text-gray-900 font-bold">performant, user-centric</span> applications.
+          <p className="text-lg md:text-xl font-medium leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            A versatile set of tools and languages tailored for building <span className="font-bold text-slate-900 dark:text-white">performant, user-centric</span> applications.
           </p>
         </div>
 
         {/* SKILLS BENTO GRID */}
-        <motion.div 
+        <Motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -103,17 +102,17 @@ export default function Skills() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 3xl:gap-12"
         >
           {skillGroups.map((group) => (
-            <motion.div
+            <Motion.div
               key={group.title}
               variants={cardVariants}
               whileHover={{ y: -10 }}
-              className="group relative flex flex-col h-full bg-white/60 backdrop-blur-sm rounded-[2.5rem] border border-gray-100 p-8 3xl:p-16 hover:bg-white transition-all duration-500 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)]"
+              className="card-surface group relative flex h-full flex-col rounded-[2.5rem] p-8 3xl:p-16"
             >
               <div className="flex items-center gap-6 mb-8">
                 <div className={`p-4 3xl:p-6 rounded-3xl bg-gradient-to-br ${group.iconBg} shadow-xl group-hover:rotate-6 transition-transform duration-500`}>
                   {group.icon}
                 </div>
-                <h3 className="text-2xl 3xl:text-5xl font-black text-gray-900 tracking-tight">
+                <h3 className="text-2xl 3xl:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
                   {group.title}
                 </h3>
               </div>
@@ -122,7 +121,7 @@ export default function Skills() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-5 py-2.5 3xl:px-8 3xl:py-4 rounded-2xl text-sm 3xl:text-2xl font-bold bg-white border border-gray-100 text-gray-600 hover:text-purple-600 hover:border-purple-200 hover:shadow-sm transition-all duration-300 cursor-default"
+                    className="cursor-default rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm font-mono font-medium text-slate-600 transition-all duration-300 hover:border-indigo-300 hover:text-indigo-600 hover:shadow-sm dark:border-white/10 dark:bg-slate-950/40 dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300 3xl:px-8 3xl:py-4 3xl:text-2xl"
                   >
                     {skill}
                   </span>
@@ -130,11 +129,11 @@ export default function Skills() {
               </div>
 
               <div className="mt-auto pt-10 flex justify-end">
-                 <div className="w-12 h-1 bg-gray-200 rounded-full group-hover:w-20 group-hover:bg-purple-500 transition-all duration-500" />
+                 <div className="h-1 w-12 rounded-full bg-slate-200 transition-all duration-500 group-hover:w-20 group-hover:bg-indigo-500 dark:bg-slate-700" />
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   );
