@@ -52,7 +52,7 @@ export default function Contact() {
     {
       icon: MapPin,
       label: "Location",
-      value: "Addis Ababa, Ethiopia",
+      value: "Ethiopia",
       color: "from-blue-500 to-cyan-500",
     },
   ];
