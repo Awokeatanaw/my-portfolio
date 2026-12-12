@@ -8,6 +8,7 @@ import jobportalImg from "../assets/jobportal.png";
 import adminDashboardImg from "../assets/admindashboard.png";
 import librarymanagementImg from "../assets/librarymanagement.png";
 import elearningImg from "../assets/e-learning.png";
+import recipeImg from "../assets/recipe-app.png";
 
 const projects = [
   {
@@ -31,6 +32,17 @@ const projects = [
     liveLink: "https://portal-admin-master.vercel.app/",
     image: adminDashboardImg,
     color: "from-purple-600 to-pink-600",
+  },
+  {
+    title: "TasteVilla Recipe Community",
+    category: "Full Stack Web Application",
+    description: "A modern recipe-sharing platform that helps users discover dishes, share recipes, save favorites, and interact with a growing cooking community.",
+    features: ["Recipe creation, editing, deletion, and image uploads","Advanced recipe search and category filtering","Ratings, comments, saved recipes, and view tracking","Community profiles and user dashboards","Role-based authentication and admin management"],
+    tech: ["Next.js","React","TypeScript","Tailwind CSS","Prisma","PostgreSQL","NextAuth.js","Zod","React Hook Form","Lucide React"],
+    codeLink: "https://github.com/Awokeatanaw/recipe-app",
+    liveLink: "",
+    image: recipeImg,
+    color: "from-green-600 to-emerald-600",
   },
   {
     title: "E-Commerce Platform",
