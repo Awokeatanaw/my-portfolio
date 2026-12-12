@@ -164,7 +164,7 @@ export default function Contact() {
                   name="message"
                   rows="4"
                   required
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me what you need..."
                   className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-6 py-4 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 dark:border-white/10 dark:bg-slate-950/50 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-500/20"
                 />
               </div>
